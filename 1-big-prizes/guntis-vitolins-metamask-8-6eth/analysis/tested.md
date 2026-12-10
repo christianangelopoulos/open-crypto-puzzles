@@ -347,3 +347,36 @@ the 2.8e11 free-order substring space. B-CLOUD-A/B close both orientations of th
 question and are consistent with the existing retirement, not a reopening. B-FRAMES is the free-order
 counterpart to Bayols (issue #18) on a narrower pool. None of these touch the 77 dictionary words
 outside the pool of 29.
+
+## Anagram video-side floaters: `three`, `icon` (2026-12-10)
+
+Prompted by a reader comment on the challenge video: an unanswered question to
+the author asking whether seed words appear as whole words, as substrings
+(`hunter`->`hunt`, `impossible`->`possible`), or as anagrams (`there`->`three`).
+It is a reader's question, not an author reply, so it confirms no rule. Of the
+three mechanisms it raises, two are already covered here (whole-words-with-order
+by RO1; the `possible`<-`impossible` substring case by B-POSS, 10.77 billion
+derivations, 0 match). Anagrams had never been tested. These two sweeps test the
+strongest anagram candidates as the free video-side word that RO1 proved must be
+missing if written order holds.
+
+Model: RO1 (anchors `dutch`/1, `fog`/5, `parrot`/12; post side `fiber`+`fork`
+fixed, 3 post words in reading order, 5 `fork` slots) with exactly one free video
+slot holding the anagram word instead of a pool word, in any of the 4 video
+slots, RO1's "at most 2 between fog and parrot" constraint kept. Script
+`tools/sweep_coins.py --words <w>`, default path `m/44'/60'/0'/0/0`, stdlib
+checksum filter then oracle derivation.
+
+| Word | Source anagram | Space | Checksum-valid | Result | Witness | Date |
+| --- | --- | --- | --- | --- | --- | --- |
+| `three` | `there` (video planted sentence) | 348,228,000 arrangements | 21,764,539 | 0 match | yes, planted witness recovered | 2026-12-10 |
+| `icon` | `coin` (portfolio table; also a 720p-illegible ticker) | 348,228,000 arrangements | 21,763,345 | 0 match | yes, planted witness recovered | 2026-12-10 |
+
+Rate about 2,700 to 3,900 derivations/second across 4 CPU cores. Self-test
+before each run: the canonical `abandon` x11 + `about` vector, a 1-in-16 checksum
+rate on a real unit, and a planted candidate recovered through the identical
+enumeration. No hit file written. What this rules out: `three` and `icon` as the
+free video-side word under RO1 at the default path. What it does not: the
+remaining anagram candidates (post side `brief`/`foster`/`spot`, video side
+`alert`/`alter`/`evil`/`item`/`note`/`sing`), free order, other derivation paths,
+or the anagram hypothesis itself, which has no confirmed author support.
