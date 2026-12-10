@@ -347,3 +347,44 @@ the 2.8e11 free-order substring space. B-CLOUD-A/B close both orientations of th
 question and are consistent with the existing retirement, not a reopening. B-FRAMES is the free-order
 counterpart to Bayols (issue #18) on a narrower pool. None of these touch the 77 dictionary words
 outside the pool of 29.
+
+## RO1 with the blog tag words as post-side floaters (2026-12-10)
+
+The 3 blog-footer tag words `round`, `season` and `market` entered the pool in sweep R1, the
+metadata-extended era sweep, but R1 and its successors R2/R1b are free-order sweeps that predate the
+certified reading-order model and were never re-run under it. RO1 is the sweep whose space is a
+closed form checked against its own enumeration, so the tag words had not been tested under that
+certified model. This closes that gap for the floater reading: each tag word is tried in turn as one
+extra post-side word occupying any post slot left after `fork`, with the other 2 free post words and
+`fiber` kept in blog reading order, anchors `dutch`/1, `fog`/5, `parrot`/12, default path
+`m/44'/60'/0'/0/0`.
+
+Space, closed form (`sweep_postword.py --size --words round,season,market`): video pairs 41,100, post
+sets C(18,2) = 153, 5 fork slots, 4 floater slots, 3 words = 41,100 * 153 * 5 * 4 * 3 =
+377,298,000 arrangements. Checksum-valid derivations executed: 23,582,094 (rate 0.0626 against the
+expected 0.0625). Method: `tools/sweep_postword.py`, stdlib enumeration and checksum filter, the
+self-contained coincurve/keccak derivation shared with `sweep_paths.py`, 4 CPU cores at about 3,540
+derivations/second aggregate. Witness: `--selftest` plants and recovers a candidate carrying each of
+`round`, `season` and `market` through the identical pipeline, and reproduces the canonical
+`abandon` x11 + `about` vector, before the run. Result: **0 match**.
+
+What this rules out: the tag words `round`/`season`/`market` as a single reading-order post-side
+floater at the default path. What it does not touch: the same words under free order (already inside
+the R2/R1b and issue #38 free-order sweeps), on other derivation paths, or any pairing of two of them
+at once.
+
+## Exploratory: RO1 with the predicted-but-unread portfolio coins as video floaters (2026-12-10, in progress)
+
+Lead 1 names 10 coin names from the portfolio table as candidate on-screen words. The 5 legible at
+720p (`atom`, `link`, `basic`, `token`, `dash`) were swept by Bayols (issue #18) as RO1 video
+floaters, 0 match. The other 5 (`cash`, `icon`, `wave`, `gas`, `ocean`) plus `fetch` and `ripple`
+were reported by @cjmcdaniel as not legible at 720p and not spoken, so they are not sourced to any
+read surface; sweeping them tests the prediction that one of them is the missing video word, not a
+confirmed word. All 7 are BIP-0039 members. Model: RO1 with exactly one of the 4 free video slots
+holding one of the 7 coins (any slot, positionless), the other 3 video slots from the pool in reading
+order. Space (`sweep_coins.py --size --words cash,icon,wave,gas,ocean,fetch,ripple`): 2,437,596,000
+arrangements, about 152,350,000 checksum-valid derivations, default path. `--selftest` recovers a
+planted witness carrying each of the 7 coins and the canonical vector. Running on 4 CPU cores
+(~12 h); result to be recorded on completion. This is exploratory because the words are not sourced to
+a written surface; a higher-resolution frame read, or the author's own portfolio list, would be
+needed to promote any hit from "predicted" to "sourced".
