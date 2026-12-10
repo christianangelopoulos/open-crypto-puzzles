@@ -373,7 +373,7 @@ floater at the default path. What it does not touch: the same words under free o
 the R2/R1b and issue #38 free-order sweeps), on other derivation paths, or any pairing of two of them
 at once.
 
-## Exploratory: RO1 with the predicted-but-unread portfolio coins as video floaters (2026-12-10, in progress)
+## Exploratory: RO1 with the predicted-but-unread portfolio coins as video floaters (2026-12-10)
 
 Lead 1 names 10 coin names from the portfolio table as candidate on-screen words. The 5 legible at
 720p (`atom`, `link`, `basic`, `token`, `dash`) were swept by Bayols (issue #18) as RO1 video
@@ -384,7 +384,13 @@ confirmed word. All 7 are BIP-0039 members. Model: RO1 with exactly one of the 4
 holding one of the 7 coins (any slot, positionless), the other 3 video slots from the pool in reading
 order. Space (`sweep_coins.py --size --words cash,icon,wave,gas,ocean,fetch,ripple`): 2,437,596,000
 arrangements, about 152,350,000 checksum-valid derivations, default path. `--selftest` recovers a
-planted witness carrying each of the 7 coins and the canonical vector. Running on 4 CPU cores
-(~12 h); result to be recorded on completion. This is exploratory because the words are not sourced to
-a written surface; a higher-resolution frame read, or the author's own portfolio list, would be
-needed to promote any hit from "predicted" to "sourced".
+planted witness carrying each of the 7 coins and the canonical vector. Run on 4 CPU cores at about
+3,500 to 3,900 derivations/second aggregate, in six resumable segments against the per-run time
+cap, with `--resume` continuing from the per-unit log each time; all 816 units completed, 0 units
+duplicated. Executed: 2,437,596,000 arrangements, 152,331,651 checksum-valid derivations (the small
+shortfall against the closed form's 152,349,750 is the exact-versus-1-in-16 checksum rate). Result:
+**0 match**. This is exploratory because the words are not sourced to a written surface; a
+higher-resolution frame read, or the author's own portfolio list, would be needed to promote any hit
+from "predicted" to "sourced". It rules out each of the 7 as a single RO1 video floater at the
+default path, which closes the portfolio-coin half of lead 1 for the 720p-illegible names, leaving
+the other derivation paths and any multi-word combination untested.
